@@ -72,7 +72,7 @@ Skills {#skills}
 
 **Programming:** R, Python, SQL, Stan, Matlab, Git(Hub) (See my [github profile](https://github.com/mattansb)).  
 
-**Documentation:** Quatro/(R)Markdown, Office Suites, Google Docs/Sheets.  
+**Documentation:** Quarto/(R)Markdown, Office Suites, Google Docs/Sheets.  
 
 **Research Analysis**: Statistical modeling, inference and visualization of survey, behavioral, and EEG data. Proficient in generalized linear / nonlinear mixed models, structural equation modeling, and their Bayesian equivalents.  
 
@@ -90,9 +90,9 @@ Main
 Mattan S. Ben-Shachar, PhD {#title}
 --------------------------------------------------------------------------------
 
-As a freelance [research analyst and statistical consultant](https://mattansb.github.io/CV/#stats-analyst) specializing in the social sciences, I offer comprehensive guidance throughout all stages of the research process, having provided support and consultation in these areas to numerous researchers, across several institutions. Holding a [PhD in neurocognitive psychology](https://mattansb.github.io/CV/#education) from Ben-Gurion University, I am deeply rooted in theoretical and applied statistics, and am committed to the principles of data analysis, inferential statistics, and reproducible research.
+As a freelance [research analyst and statistical consultant](https://mattansb.github.io/CV/#stats-analyst) specializing in the social, psychological, and cognitive sciences, I provide rigorous, reproducible methodological guidance across the entire research lifecycle—from study design and grant preparation to data analysis and peer review. Holding a [PhD in neurocognitive psychology](https://mattansb.github.io/CV/#education) from Ben-Gurion University and having contributed to over 40 published papers, I combine deep statistical grounding with practical academic insight.
 
-Concurrently, I am a [statistics educator](https://mattansb.github.io/CV/#teaching) at both Ben-Gurion University and Tel-Aviv University<!-- , teaching bachelor- and graduate-level statistics, research methods, and R programming, ranging from introductory statistics to applied machine learning -->. I supplement my goal of making statistics more accessible as an active [`R` developer](https://mattansb.github.io/CV/#R-dev), creating tools that aid in understanding statistical models.
+Concurrently, I am [lecturer](https://mattansb.github.io/CV/#teaching) of statistics, research methods, and `R` programming at both Ben-Gurion University and Tel-Aviv University<!-- , teaching under-graduate and graduate courses ranging from introductory statistics to applied machine learning and Bayesian modeling -->. I also advance accessible, open-source statistical practice as a core developer of the award-winning [`easystats`](https://mattansb.github.io/CV/#R-dev) R ecosystem.
 
 
 Professional Experience {data-icon=laptop}
@@ -106,9 +106,9 @@ N/A
 
 Since 2016
 
-I am deeply rooted in theoretical and applied statistics, and am committed to the principles of data analysis, inferential statistics, and reproducible research, while also mindful of the practical needs of researchers and academics. I provide guidance throughout all stages of the research process and decision-guided statistical analyses.
+Provide end-to-end statistical consulting and expert human-in-the-loop oversight across the research lifecycle (pre-submission review, analysis and code audits, addressing reviewer comments), contributing to over 40 published papers.
 
-*For more info and client testimonials, see [my home page](https://home.msbstats.info/stats-consultation).*
+*For more info and client testimonials, see [my home page](https://home.msbstats.info/consultation).*
 
 ### Statistics Lecturer
 
@@ -118,7 +118,7 @@ N/A
 
 Since 2015
 
-My teaching and instructing are focused on undergraduate- and graduate-level statistics, research methods, and R programming. Taught over `r scales::comma(sum(n_students), 10)` students across over `r dozen_courses_txt` dozen different courses.
+My teaching and instructing are focused on under-graduate- and graduate-level statistics, research methods, and R programming. Taught over `r scales::comma(sum(n_students), 10)` students across over `r dozen_courses_txt` dozen different courses.
 
 *See full list of [courses](https://mattansb.github.io/CV/#teaching).*
 

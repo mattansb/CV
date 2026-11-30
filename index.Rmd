@@ -73,7 +73,7 @@ Technical Skills
 
 **Programming:** R, Python, SQL, Stan, Matlab, Git(Hub) (See my [github profile](https://github.com/mattansb)).  
 
-**Documentation:** Quatro/(R)Markdown, Office Suites, Google Docs/Sheets.  
+**Documentation:** Quarto/(R)Markdown, Office Suites, Google Docs/Sheets.  
 
 Disclaimer {#disclaimer}
 --------------------------------------------------------------------------------
@@ -88,9 +88,9 @@ Main
 Mattan S. Ben-Shachar, PhD {#title}
 --------------------------------------------------------------------------------
 
-As a freelance [research analyst and statistical consultant](#stats-analyst) specializing in the social sciences, I offer comprehensive guidance throughout all stages of the research process, having provided support and consultation in these areas to numerous researchers, across several institutions. Holding a [PhD in neurocognitive psychology](#education) from Ben-Gurion University, I am deeply rooted in theoretical and applied statistics, and am committed to the principles of data analysis, inferential statistics, and reproducible research.
+As a freelance [research analyst and statistical consultant](#stats-analyst) specializing in the social, psychological, and cognitive sciences, I provide rigorous, reproducible methodological guidance across the entire research lifecycle—from study design and grant preparation to data analysis and peer review. Holding a [PhD in neurocognitive psychology](#education) from Ben-Gurion University and having contributed to over 40 published papers, I combine deep statistical grounding with practical academic insight.
 
-Concurrently, I am a [statistics educator](#teaching) at both Ben-Gurion University and Tel-Aviv University, teaching bachelor- and graduate-level statistics, research methods, and R programming, ranging from introductory statistics to applied machine learning. I supplement my goal of making statistics more accessible as an active [`R` developer](#R-dev), creating tools that aid in understanding statistical models.
+Concurrently, I am [lecturer](#teaching) of statistics, research methods, and `R` programming at both Ben-Gurion University and Tel-Aviv University, teaching under-graduate and graduate courses ranging from introductory statistics to applied machine learning and Bayesian modeling. I also advance accessible, open-source statistical practice as a core developer of the award-winning [`easystats`](#R-dev) R ecosystem.
 
 Education {data-icon=graduation-cap data-concise=true #education}
 --------------------------------------------------------------------------------
@@ -182,20 +182,13 @@ N/A
 
 Since 2016
 
-I am deeply rooted in theoretical and applied statistics, and am committed to the principles of data analysis, inferential statistics, and reproducible research, while also mindful of the practical needs of researchers and academics. I provide guidance throughout all stages of the research process and decision-guided statistical analyses. I specialize in the following methods:
+Provide end-to-end statistical consulting and expert human-in-the-loop oversight across the research lifecycle, contributing to over 40 published papers:
 
-::: concise
-- Generalized linear (mixed) models  
-- Missing data analysis and treatment  
-- Structural equation modeling (SEM)  
-- Machine learning  
-- Factor analysis and clustering  
-- Bayesian modeling and inference  
-- Nonlinear models (NLM)  
-:::
+- _Pre-submission review_: Study design, analysis plans, and simulation-based power analyses for grants, preregistrations, and registered reports.  
+- _Analysis & code audits_: Reproducible R, Stan, and Python workflows, auditing existing or AI-assisted code, and publication-ready reporting.  
+- _Peer review (R&R)_: Addressing statistical reviewer comments with follow-up analyses and defensible responses.
 
-As a consultant, I have contributed to over 40 published papers.
-*For more info and client testimonials, see [my home page](https://home.msbstats.info/stats-consultation).*
+_Methods_: (G)LMMs, SEM, Bayesian inference, nonlinear models, machine learning, missing data and outlier handling, factor analysis, and clustering. *For more info and client testimonials, see [my home page](https://home.msbstats.info/consultation).*
 
 ### Statistics Lecturer
 
@@ -205,8 +198,8 @@ N/A
 
 Since 2015
 
-My teaching and instructing are focused on undergraduate- and graduate-level statistics, research methods, and R programming.
-Over the last `r scales::comma(years_teaching)` years I have taught over `r scales::comma(n_students["1"], 50)` undergraduate students
+My teaching and instructing are focused on under-graduate- and graduate-level statistics, research methods, and R programming.
+Over the last `r scales::comma(years_teaching)` years I have taught over `r scales::comma(n_students["1"], 50)` under-graduate students
 and over `r scales::comma(n_students["2"], 50)` graduate students across over `r dozen_courses_txt` dozen courses.
 See [*Teaching Experience*](#teaching) section.
 
@@ -260,7 +253,7 @@ National Institute for Testing and Evaluation
 
 N/A
 
-2020--2026
+Since 2020
 
 I am a developer and reviewer of the MITAM exam (entrance test for advanced degrees in psychology - equivalent to the GRE).
 
@@ -396,9 +389,9 @@ N/A
 
 N/A
 
-- *Advance R Tools for Research.* (2 days; Sep 2025)  
+- *Advanced R Tools for Research* (2 days; Sep 2025)  
 - *Bayesian Statistics: So Much More Than Just the Bayes factor.* (2 days; Aug 2024; Mar 2025)  
-- [*Evaluating Evidence and Making Decisions using Bayesian Statistics*](https://mattansb.github.io/bayesian-evidence). Workshop at the The 8th Conference on Cognitive Research of the Israeli Society for Cognitive Psychology, Israel.  
+- [*Evaluating Evidence and Making Decisions using Bayesian Statistics*](https://mattansb.github.io/bayesian-evidence). Workshop at The 8th Conference on Cognitive Research of the Israeli Society for Cognitive Psychology, Israel.  
 <!-- - *Pre-Processing EEG Data* (12h; Oct-Nov 2020, Jan-Feb 2020)   -->
 - *Intro to the R Programming Language* (7h; Jan 2021, Feb 2023)  
 - *Trends in Open Science* (2h; Dec 2018, May 2019, Nov 2019) 
