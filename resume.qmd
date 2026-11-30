@@ -1,0 +1,182 @@
+---
+title: "Mattan S. Ben-Shachar's Resume"
+author: Mattan S. Ben-Shachar, PhD
+date: today
+date-format: iso
+format:
+  html:
+    theme: none
+    embed-resources: true
+    section-divs: true
+    anchor-sections: false
+    title-block-banner: false
+    css: cv-assets/my_css.css
+    include-in-header: cv-assets/header.html
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+# https://dktanwar.github.io/CV/ds.html
+# https://fontawesome.com/v4.7.0/icons/
+# https://github.com/jienagu/Jiena_McLellan_CV
+
+count_students <- readxl::read_xlsx("count_students.xlsx") |>
+  tidyr::drop_na(מספר)
+
+n_students <- count_students |>
+  dplyr::summarise(
+    n = sum(מספר),
+    .by = תואר
+  ) |>
+  dplyr::pull(n, name = תואר)
+
+
+n_courses <- count_students |>
+  # dplyr::group_by(מוסד) |>
+  dplyr::distinct(קורס) |>
+  dplyr::count() |>
+  dplyr::pull() |>
+  sum()
+
+dozen_courses <- floor(n_courses / 12)
+dozen_courses_txt <- ifelse(
+  dozen_courses == 1,
+  "a",
+  insight::format_number(dozen_courses)
+)
+
+years_teaching <- difftime(Sys.Date(), as.Date("2015-09-30")) /
+  lubridate::dyears()
+```
+
+Aside
+================================================================================
+
+
+<center>
+<img src="headshots/segel-zutar/square.jpg" style="width:100%; border-radius: 50%;"/>
+</center>
+
+
+Contact Info {#contact}
+--------------------------------------------------------------------------------
+
+<i class="fa fa-envelope"></i> mattansb@msbstats.info
+<!-- <i class="fa fa-phone"></i> +972 50-837-1566   -->
+<!-- <i class="fa fa-home"></i> 5 Dunash st., apt 27, Ramat-Gan   -->
+<i class="fa fa-globe"></i> [Home Page](https://home.msbstats.info) |
+<i class="fa fa-rss"></i> [Blog](https://blog.msbstats.info/) <br>
+<i class="fa fa-brands fa-bluesky"></i> [BlueSky](https://bsky.app/profile/mattansb.bsky.social) |
+<i class="fa fa-brands fa-linkedin"></i> [LinkedIn](https://www.linkedin.com/in/mattan-s-ben-shachar) <br>
+<i class="fa fa-brands fa-github"></i> [GitHub](https://github.com/mattansb) <br>
+<i class="fa fa-brands fa-orcid"></i> [ORCID](https://orcid.org/0000-0002-4287-4801) |
+<i class="fa fa-brands fa-google-scholar"></i> [G-Scholar](https://scholar.google.co.il/citations?user=Vrbic5QAAAAJ)
+
+
+Skills {#skills}
+--------------------------------------------------------------------------------
+
+**Languages**: English (native), Hebrew (native).
+
+**Programming:** R, Python, SQL, Stan, Matlab, Git(Hub) (See my [github profile](https://github.com/mattansb)).
+
+**Documentation:** Quarto/(R)Markdown, Office Suites, Google Docs/Sheets.
+
+**Research Analysis**: Statistical modeling, inference and visualization of survey and behavioral data. Proficient in generalized linear / nonlinear mixed models, structural equation modeling, and their Bayesian equivalents.
+
+Disclaimer {#disclaimer}
+--------------------------------------------------------------------------------
+
+See [full CV](https://mattansb.github.io/CV/).
+
+Last updated on `r Sys.Date()`.
+
+
+Main
+================================================================================
+
+Mattan S. Ben-Shachar, PhD {#title}
+--------------------------------------------------------------------------------
+
+As a freelance [research analyst and statistical consultant](https://mattansb.github.io/CV/#stats-analyst) specializing in the social, psychological, and cognitive sciences, I provide rigorous, reproducible methodological guidance across the entire research lifecycle—from study design and grant preparation to data analysis and peer review. Holding a [PhD in neurocognitive psychology](https://mattansb.github.io/CV/#education) from Ben-Gurion University and having contributed to over 40 published papers, I combine deep statistical grounding with practical academic insight.
+
+Concurrently, I am [lecturer](https://mattansb.github.io/CV/#teaching) of statistics, research methods, and `R` programming at both Ben-Gurion University and Tel-Aviv University<!-- , teaching under-graduate and graduate courses ranging from introductory statistics to applied machine learning and Bayesian modeling -->. I also advance accessible, open-source statistical practice as a core developer of the award-winning [`easystats`](https://mattansb.github.io/CV/#R-dev) R ecosystem.
+
+
+Professional Experience {data-icon=laptop}
+--------------------------------------------------------------------------------
+
+### Statistical Consultant & Research Analyst
+
+N/A
+
+N/A
+
+Since 2016
+
+Provide end-to-end statistical consulting and expert human-in-the-loop oversight across the research lifecycle (pre-submission review, analysis and code audits, addressing reviewer comments), contributing to over 40 published papers.
+
+*For more info and client testimonials, see [my home page](https://home.msbstats.info/consultation).*
+
+### Statistics Lecturer
+
+N/A
+
+N/A
+
+Since 2015
+
+My teaching and instructing are focused on under-graduate- and graduate-level statistics, research methods, and R programming. Taught over `r scales::comma(sum(n_students), 10)` students across over `r dozen_courses_txt` dozen different courses.
+
+*See full list of [courses](https://mattansb.github.io/CV/#teaching).*
+
+### R Developer
+
+N/A
+
+N/A
+
+Since 2016
+
+Core developer of the [*easystats* eco-system of packages](https://easystats.github.io/easystats/) --
+an [award-winning](https://mattansb.github.io/CV/#awards) collection of R packages,
+ aimed at making stats with R more accessible.
+
+*See more on [GitHub](https://github.com/mattansb).*
+
+Education {data-icon=graduation-cap data-concise=true}
+--------------------------------------------------------------------------------
+
+### Ph.D. in Psychology
+
+Ben-Gurion University
+
+Be'er Sheva, Israel
+
+2023
+
+**Title:** *The Electrophysiological Basis of Processing Speed*<br>
+([Download dissertation (pdf) <i class="fa fa-download"></i>](https://drive.google.com/uc?export=download&id=10NbOvivBrRQiCiioiR4g4X3xk3Msp0G_) | [Audio overview <i class="fa fa-circle-play"></i>](https://drive.google.com/file/d/14u6hj1nqUKCrQQEhsjl_LSnvWecxv0aj/view))<br>
+**Supervisor:** Prof. Andrea Berger
+
+### M.A. in Experimental Cognitive Psychology
+
+Ben-Gurion University
+
+Be'er Sheva, Israel
+
+2017
+
+### B.A. in Behavioral Sciences
+
+Ben-Gurion University
+
+Be'er Sheva, Israel
+
+2015

@@ -1,4 +1,14 @@
+# Render CV and resume
+quarto::quarto_render("index.qmd")
+quarto::quarto_render("resume.qmd")
 
-pagedown::chrome_print("resume.html", output = "Mattan-Ben-Shachar_resume.pdf")
+# Print to PDF
+pagedown::chrome_print(
+  input = "index.html",
+  output = "Mattan-Ben-Shachar_CV.pdf"
+)
 
-pagedown::chrome_print("index.html", output = "Mattan-Ben-Shachar_CV.pdf")
+pagedown::chrome_print(
+  input = "resume.html",
+  output = "Mattan-Ben-Shachar_resume.pdf"
+)
