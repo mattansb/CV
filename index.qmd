@@ -10,7 +10,7 @@ format:
     section-divs: true
     anchor-sections: false
     title-block-banner: false
-    css: my_css.css
+    css: cv-assets/my_css.css
     include-in-header: cv-assets/header.html
 execute:
   echo: false
