@@ -1,0 +1,609 @@
+---
+title: "Mattan S. Ben-Shachar's CV"
+author: Mattan S. Ben-Shachar, PhD
+date: today
+date-format: iso
+format:
+  html:
+    theme: none
+    embed-resources: true
+    section-divs: true
+    anchor-sections: false
+    title-block-banner: false
+    css: my_css.css
+    include-in-header: cv-assets/header.html
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+# https://dktanwar.github.io/CV/ds.html
+# https://fontawesome.com/v4.7.0/icons/
+# https://github.com/jienagu/Jiena_McLellan_CV
+
+DOI_link <- function(doi, sci_hub = TRUE) {
+  host <- if (sci_hub) "sci-hub.st" else "doi.org"
+
+  glue::glue("[DOI:{doi}](https://{host}/{doi})")
+}
+
+count_students <- readxl::read_xlsx("count_students.xlsx") |>
+  tidyr::drop_na(מספר)
+
+n_students <- count_students |>
+  dplyr::summarise(
+    n = sum(מספר),
+    .by = תואר
+  ) |>
+  dplyr::pull(n, name = תואר)
+
+n_courses <- dplyr::n_distinct(count_students$קורס)
+dozen_courses <- floor(n_courses / 12)
+dozen_courses_txt <- ifelse(
+  dozen_courses == 1,
+  "a",
+  insight::format_number(dozen_courses)
+)
+
+years_teaching <- difftime(Sys.Date(), as.Date("2015-09-30")) /
+  lubridate::dyears()
+```
+
+Aside
+================================================================================
+
+<center>
+<img src="headshots/segel-zutar/square.jpg" style="width:100%; border-radius: 50%;"/>
+</center>
+
+Contact Info {#contact}
+--------------------------------------------------------------------------------
+
+<i class="fa fa-envelope"></i> mattansb@msbstats.info
+<!-- <i class="fa fa-phone"></i> +972 50-837-1566   -->
+<!-- <i class="fa fa-home"></i> 5 Dunash st., apt 27, Ramat-Gan   -->
+<i class="fa fa-globe"></i> [Home Page](https://home.msbstats.info) |
+<i class="fa fa-rss"></i> [Blog](https://blog.msbstats.info/) <br>
+<i class="fa fa-brands fa-bluesky"></i> [BlueSky](https://bsky.app/profile/mattansb.bsky.social) |
+<i class="fa fa-brands fa-linkedin"></i> [LinkedIn](https://www.linkedin.com/in/mattan-s-ben-shachar) <br>
+<i class="fa fa-brands fa-github"></i> [GitHub](https://github.com/mattansb) <br>
+<i class="fa fa-brands fa-orcid"></i> [ORCID](https://orcid.org/0000-0002-4287-4801) |
+<i class="fa fa-brands fa-google-scholar"></i> [G-Scholar](https://scholar.google.co.il/citations?user=Vrbic5QAAAAJ)
+
+Languages {#languages}
+--------------------------------------------------------------------------------
+
+English - native language
+Hebrew - native language
+
+Technical Skills
+--------------------------------------------------------------------------------
+
+**Programming:** R, Python, SQL, Stan, Matlab, Git(Hub) (See my [github profile](https://github.com/mattansb)).
+
+**Documentation:** Quarto/(R)Markdown, Office Suites, Google Docs/Sheets.
+
+Disclaimer {#disclaimer}
+--------------------------------------------------------------------------------
+
+See [short resume](https://mattansb.github.io/CV/resume).
+
+Last updated on `r Sys.Date()`.
+
+Main
+================================================================================
+
+Mattan S. Ben-Shachar, PhD {#title}
+--------------------------------------------------------------------------------
+
+As a freelance [research analyst and statistical consultant](#stats-analyst) specializing in the social, psychological, and cognitive sciences, I provide rigorous, reproducible methodological guidance across the entire research lifecycle: from study design and grant preparation to data analysis and peer review. Holding a [PhD in neurocognitive psychology](#education) from Ben-Gurion University and having contributed to over 40 published papers, I combine deep statistical grounding with practical academic insight.
+
+Concurrently, I am [lecturer](#teaching) of statistics, research methods, and `R` programming at both Ben-Gurion University and Tel-Aviv University, teaching under-graduate and graduate courses ranging from introductory statistics to applied machine learning and Bayesian modeling. I also advance accessible, open-source statistical practice as a core developer of the award-winning [`easystats`](#R-dev) R ecosystem.
+
+Education {data-icon=graduation-cap data-concise=true #education}
+--------------------------------------------------------------------------------
+
+### Ph.D. in Psychology
+
+Ben-Gurion University
+
+Be'er Sheva, Israel
+
+2023
+
+**Title:** *The Electrophysiological Basis of Processing Speed*
+([Download dissertation (pdf) <i class="fa fa-download"></i>](https://drive.google.com/uc?export=download&id=10NbOvivBrRQiCiioiR4g4X3xk3Msp0G_) | [Audio overview <i class="fa fa-circle-play"></i>](https://drive.google.com/file/d/14u6hj1nqUKCrQQEhsjl_LSnvWecxv0aj/view))
+**Supervisor:** Prof. Andrea Berger
+
+<!-- **Courses:**   -->
+
+<!-- ::: concise -->
+<!--  - Advanced EEG Methods -->
+<!--  - Hierarchical Linear Models -->
+<!--  - Linear Algebra for Neuroscience -->
+<!--  - Machine Learning -->
+<!-- ::: -->
+
+### M.A. in Experimental Cognitive Psychology
+
+Ben-Gurion University
+
+Be'er Sheva, Israel
+
+2017
+
+**Title:** *Electrophysiological Evidence for the Role of Processing Speed and Attentional Control in Visual Recognition Tasks.*
+**Supervisor:** Prof. Andrea Berger
+
+### B.A. in Behavioral Sciences
+
+Ben-Gurion University
+
+Be'er Sheva, Israel
+
+2015
+
+Graduated *Magna Cum Laude*
+
+<!-- ### Entrance Test for Advanced Degrees in Psychology (MITAM) -->
+
+<!-- N/A -->
+
+<!-- N/A -->
+
+<!-- 2014 -->
+
+<!-- Received 138 (92th percentile) -->
+
+<!-- ### Psychometric Entrance Test (PET) -->
+
+<!-- N/A -->
+
+<!-- N/A -->
+
+<!-- 2011 -->
+
+<!-- Received 727 (94th percentile) -->
+
+<!-- ### Israeli Matriculation Certificate (Te'udat Bagrut) -->
+
+<!-- N/A -->
+
+<!-- N/A -->
+
+<!-- 2008 -->
+
+<!-- ::: concise -->
+<!-- - 5-unit level in English -->
+<!-- - 4-unit level in Mathematics -->
+<!-- - 5-unit elective in geography -->
+<!-- ::: -->
+
+Professional Experience {data-icon=laptop}
+--------------------------------------------------------------------------------
+
+### Statistical Consultant & Research Analyst {#stats-analyst}
+
+N/A
+
+N/A
+
+Since 2016
+
+Provide end-to-end statistical consulting and expert human-in-the-loop oversight across the research lifecycle, contributing to over 40 published papers:
+
+- _Pre-submission review_: Study design, analysis plans, and simulation-based power analyses for grants, preregistrations, and registered reports.
+- _Analysis & code audits_: Reproducible R, Stan, and Python workflows, auditing existing or AI-assisted code, and publication-ready reporting.
+- _Peer review (R&R)_: Addressing statistical reviewer comments with follow-up analyses and defensible responses.
+
+_Methods_: (G)LMMs, SEM, Bayesian inference, nonlinear models, machine learning, missing data and outlier handling, factor analysis, and clustering. *For more info and client testimonials, see [my home page](https://home.msbstats.info/consultation).*
+
+### Statistics Lecturer
+
+N/A
+
+N/A
+
+Since 2015
+
+My teaching and instructing are focused on under-graduate- and graduate-level statistics, research methods, and R programming.
+Over the last `r scales::comma(years_teaching)` years I have taught over `r scales::comma(n_students["1"], 50)` under-graduate students
+and over `r scales::comma(n_students["2"], 50)` graduate students across over `r dozen_courses_txt` dozen courses.
+See [*Teaching Experience*](#teaching) section.
+
+### R Developer {#R-dev}
+
+N/A
+
+N/A
+
+Since 2016
+
+Core developer of the [*easystats* eco-system of packages](https://easystats.github.io/easystats/) --
+an [award-winning](#awards) collection of R packages,
+which aims to provide a unifying and consistent framework to tame, discipline and harness the scary R statistics and their pesky models (e.g., [*parameters*](https://cran.r-project.org/package=parameters), [*performance*](https://cran.r-project.org/package=performance), and more).
+
+- Developer and maintainer of [***effectsize***](https://easystats.github.io/effectsize/) for
+estimating indices of effect size and standardized parameters.
+- Developer of [***bayestestR***](https://easystats.github.io/bayestestR/), a package for describing and testing posterior distributions and Bayesian models.
+
+*See my full [github profile](https://github.com/mattansb).*
+
+::: {.resume-aside}
+List of additional packages I have contributed to:
+[`afex`](https://cran.r-project.org/package=afex),
+[`bayesplot`](https://cran.r-project.org/package=bayesplot),
+[`brms`](https://cran.r-project.org/package=brms),
+<!-- [`embed`](https://cran.r-project.org/package=embed), -->
+[`ggeffects`](https://cran.r-project.org/package=ggeffects),
+[`semTools`](https://cran.r-project.org/package=semTools).
+:::
+
+
+### Neurocognitive Researcher
+
+N/A
+
+N/A
+
+2015 - 2022
+
+My research focused on differential cognitive psychology using behavioral and physiological methods, occasionally collaborating with international research groups. I have experience designing computerized tasks that evoke individual differences in an array of cognitive abilities. I have also led and managed research projects, including teams of graduate students and research assistants.
+
+***Neurophysiological Signal Processing***: I have collected and analyzed multi-channel electroencephalography (EEG) data using `eeglab`. My experience with signal pre-processing includes noise "cleaning" methods as well as dimension reduction tools (PCA, ICA); I specialize in latency measurement of event-related potentials (ERPs).
+
+- Developed Matlab toolboxes for artifact removal ([TBT](https://github.com/mattansb/TBT), an eeglab plugin) and for plotting and extracting measurements for processed EEG/ERP/wavelet data ([EPP-TB](https://github.com/mattansb/EPP-TB)).
+- Instructed workshops for pre-processing of experimental EEG.
+
+### MITAM Exam Developer
+
+National Institute for Testing and Evaluation
+
+N/A
+
+Since 2020
+
+I am a developer and reviewer of the MITAM exam (entrance test for advanced degrees in psychology - equivalent to the GRE).
+
+
+<!-- ### Research Assistant -->
+
+<!-- ERP Lab for Developmental Studies -->
+
+<!-- Ben-Gurion University -->
+
+<!-- 2013 - 2015 -->
+
+<!-- ::: concise -->
+<!-- - EEG data acquisition on preschool children. -->
+<!-- - Behavioral game-like tasks with children. -->
+<!-- ::: -->
+
+<!-- ### Quality Assurance Manager -->
+
+<!-- Groupon, Israel -->
+
+<!-- N/A -->
+
+<!-- 2012 - 2013 -->
+
+<!-- ::: concise -->
+<!-- - Established the quality assurance division. -->
+<!-- - Examination of all daily deals.   -->
+<!-- - Checked for compliance with consumer protection laws.   -->
+<!-- ::: -->
+
+<!-- Research Topics {data-icon=flask #topics} -->
+<!-- -------------------------------------------------------------------------------- -->
+
+<!-- ### Processing Speed -->
+
+<!-- Ben-Gurion University -->
+
+<!-- Be'er Sheva, Israel -->
+
+<!-- N/A -->
+
+<!-- Focusing on individual differences in processing speed and its relation to higher cognitive abilities, using indirect measures of processing speed, such as: sensitivity to implicit temporal information, ERP latency, and EEG phase synchronicity. -->
+
+<!-- ### Fetal Alcohol Spectrum Disorder -->
+
+<!-- University of Cape Town -->
+
+<!-- Cape Town, South Africa -->
+
+<!-- N/A -->
+
+<!-- Research focused on the effects of prenatal alcohol exposure on the ability to detect mathematical errors in basic arithmetic equations in infancy and adolescence, using EEG/ERP paradigms. -->
+
+<!-- *In collaboration with Andrea Berger, Michael Shmueli, Sandra Jacobson, and Joseph Jacobson* -->
+
+<!-- ### Numerical Cognition -->
+
+<!-- Ben-Gurion University -->
+
+<!-- Be'er Sheva, Israel -->
+
+<!-- N/A -->
+
+<!-- Research automatic processing of quantities and numbers among adults and children, and the development of numerical cognition before formal mathematical education, using both behavioral and electro-physiological (EEG) measures. -->
+
+<!-- *In collaboration with Andrea Berger, Shachar Hochman, Avishai Henik, and Minna Hannula-Sormunen.* -->
+
+<div class="page-break-after"></div>
+
+Teaching Experience {data-icon=chalkboard-teacher #teaching}
+--------------------------------------------------------------------------------
+
+### Lecturer & Teaching Fellow
+
+N/A
+
+N/A
+
+Since 2018
+
+<!-- :::aside -->
+<!-- *\* Denotes upcoming courses.* -->
+<!-- ::: -->
+
+#### Department of Psychology, Ben-Gurion University
+
+Graduate level courses:
+
+- Advanced Research Methods for Psychologists (since 2026)
+- [Machine Learning for Psychologists](https://github.com/mattansb/Machine-Learning-foR-Psychologists) (since 2022)
+- Essential Data Science Skills (since 2022)
+- [Hierarchical Linear Models](https://github.com/mattansb/Hierarchical-Linear-Models-foR-Psychologists) (since 2022)
+- Structural Equation Modelling (2026)
+
+Under-graduate level courses:
+
+- Regression and Multi-Variables Analysis (2022--2023)
+- Experimental Psychology (2018)
+
+
+#### School of Statistics<!-- and Data Analysis -->, Ben-Gurion University of the Negev
+
+
+Under-graduate level courses:
+
+- Bayesian Statistics and Modeling (since 2023)
+- Guided Research (since 2026)
+- Introduction to Data Science (2023--2025)
+
+
+#### School of Psychological Sciences, Tel-Aviv University
+
+Graduate level courses:
+
+- [Data Science Lab for Psychologists](https://github.com/mattansb/Machine-Learning-foR-Psychologists) (since 2023)
+- [Hierarchical Models](https://github.com/mattansb/Hierarchical-Linear-Models-foR-Psychologists) (since 2023)
+
+
+#### Sagol School of Neuroscience, Tel-Aviv University
+
+Graduate level courses:
+
+- Intro to Statistics for Neuroscience (since 2026)
+
+
+#### School of Cognitive Sciences, Ben-Gurion University of the Negev
+
+Under-graduate level courses:
+
+- Inferential Statistics for Cognitive Sciences (2022)
+
+
+### Workshops
+
+N/A
+
+N/A
+
+N/A
+
+- *Advanced R Tools for Research* (2 days; Sep 2025)
+- *Bayesian Statistics: So Much More Than Just the Bayes factor.* (2 days; Aug 2024; Mar 2025)
+- [*Evaluating Evidence and Making Decisions using Bayesian Statistics*](https://mattansb.github.io/bayesian-evidence). Workshop at The 8th Conference on Cognitive Research of the Israeli Society for Cognitive Psychology, Israel.
+<!-- - *Pre-Processing EEG Data* (12h; Oct-Nov 2020, Jan-Feb 2020)   -->
+- *Intro to the R Programming Language* (7h; Jan 2021, Feb 2023)
+- *Trends in Open Science* (2h; Dec 2018, May 2019, Nov 2019)
+- [*ANOVA and Contrasts in R*](https://github.com/mattansb/ANOVA-and-Contrasts-in-R) (2h; May 2018)
+
+### Teaching Assistant & Instructor
+
+Ben-Gurion University
+
+N/A
+
+2015 - 2018
+
+#### Department of Psychology, Ben-Gurion University
+
+Graduate level courses:
+
+- [Practical applications in R](https://github.com/mattansb/Practical-Applications-in-R-for-Psychologists) (2019--2021)
+- [Structural equation modelling in R](https://github.com/mattansb/Structural-Equation-Modeling-foR-Psychologists) (2020--2021)
+- [Analysis of factorial designs in R](https://github.com/mattansb/Analysis-of-Factorial-Designs-foR-Psychologists) (2019)
+
+Under-graduate level courses:
+
+- Experimental Psychology (Fall + Summer 2017)
+- Inferential Statistics (2017--2018)
+- Introduction to Statistics (2015)
+
+
+#### Department of Health Systems Management
+
+Graduate level courses:
+
+- Research Seminar (*for Graduate Students*) (2016--2017)
+
+
+
+<!-- Military Service {data-icon=fighter-jet} -->
+<!-- -------------------------------------------------------------------------------- -->
+
+<!-- ### Discharged with Honor -->
+
+<!-- Israeli Air Force -->
+
+<!-- N/A -->
+
+<!-- 2011 -->
+
+<!-- Staff Sgt. -->
+
+<!-- ### Technical Translator -->
+
+<!-- Depot 22, Israeli Air Force -->
+
+<!-- N/A -->
+
+<!-- 2008 - 2011 -->
+
+<!-- ###  -->
+
+<!-- Technical Studies School, Israeli Air Force -->
+
+<!-- N/A -->
+
+<!-- 2008 -->
+
+
+Awards and Scholarships {data-icon=star-o #awards}
+--------------------------------------------------------------------------------
+
+### SIPS Mission Award
+
+Society for Improving Psychological Science (SIPS)
+
+N/A
+
+2023
+
+[Awarded to the `easystats` project](http://improvingpsych.org/mission/awards/) for improving the training and research practices of psychological scientists.
+
+### Full academic scholarship for graduate studies
+
+Humanities and Social Sci Faculty, Ben-Gurion University
+
+Be'er Sheva, Israel
+
+2015 - 2022
+
+### Negev Mid-Way Scholarship
+
+Kreitman School of Advanced Graduate Studies
+
+Be'er Sheva, Israel
+
+2020 - 2021
+
+### SIPS Commendation
+
+Society for Improving Psychological Science (SIPS)
+
+N/A
+
+2020
+
+[Awarded to the `bayestestR` package](http://improvingpsych.org/mission/awards/) for improving the training and research practices of psychological scientists.
+
+### M.H.R Publication Award
+
+Humanities and Social Sci Faculty, Ben-Gurion University
+
+Be'er Sheva, Israel
+
+2020
+
+For *Ben-Shachar et al. (2020). `r DOI_link("10.1111/acer.14244")`*
+
+### Erasmus+ EU Travel Grant
+
+EU programme for education, training, youth and sport in Europe
+
+N/A
+
+2018
+
+### Radboud Summer School Scholarship
+
+Radboud University
+
+Nijmegen, Netherlands
+
+2018
+
+::: {.resume-aside}
+Studied Linear Algebra for Neuroscience with Prof. Mike X. Cohen
+:::
+
+### Award for Academic Distinction
+
+Dep. of Sociology and Anthropology, Ben-Gurion University
+
+Be'er Sheva, Israel
+
+2014
+
+<div class="page-break-after"></div>
+
+Selected Publications {data-icon=file #pubs}
+--------------------------------------------------------------------------------
+
+::: {.resume-aside}
+_h-index: `r scholar::get_profile("Vrbic5QAAAAJ")$h_index`_
+
+For a full list of publications, see my [ORCID](https://orcid.org/0000-0002-4287-4801) or [Google Scholar](https://scholar.google.co.il/citations?user=Vrbic5QAAAAJ) profiles. Contact me for a PDF of any of my publications.
+
+In many of these works I was involved in the capacity of a statistical consultant or research analyst.
+
+*\* Denotes equal contribution.*
+:::
+
+### Peer Reviewed Publications
+
+N/A
+
+N/A
+
+N/A
+
+- Lüdecke, D., Makowski, A.C., Klein, J., **Ben-Shachar, M.S.**, & Makowski, D. (2026). Choosing informative priors in Bayesian regression models: a simulation study and tutorial using Stan and R. *Frontiers in Psychology, 17*, 1856582. `r DOI_link("10.3389/fpsyg.2026.1856582", FALSE)`
+- Hochman, S.\*, **Ben-Shachar, M.S.**\*, Kadosh, R.C., & Henik, A. (2026). A novel task for measuring numerical bias among adults. _Cognition, 271_, 106439. `r DOI_link("10.1016/j.cognition.2026.106439", FALSE)`
+- **Ben-Shachar, M.S.**, & Berger, A. (2024). Visual-Spatial Abilities Are NOT Related to the Speed of Mental Rotation. _Journal of Experimental Psychology: Human Perception and Performance._ `r DOI_link("10.31234/osf.io/gkzxf", FALSE)`
+- Thériault, R., **Ben-Shachar, M.S.**, Patil, I., Lüdecke, D., Wiernik, B. M., & Makowski, D. (2024). Check your outliers! An introduction to identifying statistical outliers in R with easystats. `r DOI_link("10.31234/osf.io/bu6nt", FALSE)`
+- **Ben-Shachar, M.S.**, Patil, I., Thériault, R., Wiernik, B.M., Lüdecke, D. (2023). Phi, Fei, Fo, Fum: Effect Sizes for Categorical Data That Use the Chi‑Squared Statistic. *Mathematics, 11*, 1982. `r DOI_link("10.3390/math11091982", FALSE)`
+- **Ben-Shachar, M.S.**, Lüdecke, D., & Makowski, D. (2020). effectsize: Estimation of Effect Size Indices and Standardized Parameters Aims of the Package. *Journal of Open Source Software, 5*(56), 2815. `r DOI_link("10.21105/joss.02815", FALSE)`
+- **Ben-Shachar, M.S.**, Shmueli M., Meintjes, E.M., Molteno, C.D., Jacobson, J.L., Jacobson, S.W., & Berger A. (2020). Prenatal alcohol exposure alters error detection during simple arithmetic processing: An Electroencephalography study. *Alcoholism: Clinical and Experimental Research, 44*(1), 114-124. `r DOI_link("10.1111/acer.14244")`
+- Makowski, D., **Ben-Shachar, M.S.**, Chen, S.A., & Lüdecke, D. (2019). Indices of Effect Existence and Significance in the Bayesian Framework. *Frontiers in Psychology, 10*, 2767. `r DOI_link("10.3389/fpsyg.2019.02767")`
+
+
+### Books and Book Chapters
+
+N/A
+
+N/A
+
+N/A
+
+- Jané, M., Xiao, Q., Yeung, S., **Ben-Shachar, M.S.**, ... & Feldman, G. (2024). *Guide to Effect Sizes and Confidence Intervals*. [https://matthewbjane.quarto.pub/](https://matthewbjane.quarto.pub/)
+- **Ben-Shachar, M.S.**, & Berger, A. (2018). An Introduction to Attention and Its Implication for Numerical Cognition. In A. Henik & W. Fias (Eds.), *Heterogeneity of Function in Numerical Cognition* (pp. 93-110). Academic Press. `r DOI_link("10.1016/B978-0-12-811529-9.00005-4")`
+
+### Misc.
+
+N/A
+
+N/A
+
+N/A
+
+- **Ben-Shachar, M.S.**\*, Lisson, S.\*, Shotts-Peretz, D., Hannula-Sormunen, M., & Berger, A. (*preprint*). Spontaneous Focusing on Numerosity Linked to Quantity Discrimination in Children and Adults. `r DOI_link("10.31234/osf.io/mt3n9", FALSE)`
