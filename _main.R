@@ -5,10 +5,10 @@ quarto::quarto_render("resume.qmd")
 # Print to PDF
 pagedown::chrome_print(
   input = "index.html",
-  output = "Mattan-Ben-Shachar_CV.pdf"
+  output = "pdfs/Mattan-Ben-Shachar_CV.pdf"
 )
 
 pagedown::chrome_print(
   input = "resume.html",
-  output = "Mattan-Ben-Shachar_resume.pdf"
+  output = "pdfs/Mattan-Ben-Shachar_resume.pdf"
 )
