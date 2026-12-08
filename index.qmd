@@ -33,6 +33,7 @@ DOI_link <- function(doi, sci_hub = TRUE) {
 }
 
 source("data/count_students.R")
+source("data/consultations_pubs.R")
 ```
 
 Aside
@@ -82,7 +83,7 @@ Main
 Mattan S. Ben-Shachar, PhD {#title}
 --------------------------------------------------------------------------------
 
-As a freelance [research analyst and statistical consultant](#stats-analyst) specializing in the social, psychological, and cognitive sciences, I provide rigorous, reproducible methodological guidance across the entire research lifecycle: from study design and grant preparation to data analysis and peer review. Holding a [PhD in neurocognitive psychology](#education) from Ben-Gurion University and having contributed to over 40 published papers, I combine deep statistical grounding with practical academic insight.
+As a freelance [research analyst and statistical consultant](#stats-analyst) specializing in the social, psychological, and cognitive sciences, I provide rigorous, reproducible methodological guidance across the entire research lifecycle: from study design and grant preparation to data analysis and peer review. Holding a [PhD in neurocognitive psychology](#education) from Ben-Gurion University and having consulted on over `r scales::comma(floor(dois_counts_summ$n/10)*10)` published papers (totalling over `r scales::comma(floor(dois_counts_summ$total/100)*100)` citations), I combine deep statistical grounding with practical academic insight.
 
 Concurrently, I am [lecturer](#teaching) of statistics, research methods, and `R` programming at both Ben-Gurion University and Tel-Aviv University, teaching under-graduate and graduate courses ranging from introductory statistics to applied machine learning and Bayesian modeling. I also advance accessible, open-source statistical practice as a core developer of the award-winning [`easystats`](#R-dev) R ecosystem.
 
