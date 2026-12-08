@@ -22,37 +22,7 @@ execute:
 #| label: setup
 #| include: false
 
-# https://dktanwar.github.io/CV/ds.html
-# https://fontawesome.com/v4.7.0/icons/
-# https://github.com/jienagu/Jiena_McLellan_CV
-
-count_students <- readxl::read_xlsx("count_students.xlsx") |>
-  tidyr::drop_na(מספר)
-
-n_students <- count_students |>
-  dplyr::summarise(
-    n = sum(מספר),
-    .by = תואר
-  ) |>
-  dplyr::pull(n, name = תואר)
-
-
-n_courses <- count_students |>
-  # dplyr::group_by(מוסד) |>
-  dplyr::distinct(קורס) |>
-  dplyr::count() |>
-  dplyr::pull() |>
-  sum()
-
-dozen_courses <- floor(n_courses / 12)
-dozen_courses_txt <- ifelse(
-  dozen_courses == 1,
-  "a",
-  insight::format_number(dozen_courses)
-)
-
-years_teaching <- difftime(Sys.Date(), as.Date("2015-09-30")) /
-  lubridate::dyears()
+source("data/count_students.R")
 ```
 
 Aside
