@@ -195,7 +195,7 @@ N/A
 
 Since 2016
 
-Provide end-to-end statistical consulting and expert human-in-the-loop oversight across the research lifecycle, contributing to over 40 published papers:
+Provide end-to-end statistical consulting and expert human-in-the-loop oversight across the research lifecycle:
 
 - _Pre-submission review_: Study design, analysis plans, and simulation-based power analyses for grants, preregistrations, and registered reports.
 - _Analysis & code audits_: Reproducible R, Stan, and Python workflows, auditing existing or AI-assisted code, and publication-ready reporting.

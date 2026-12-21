@@ -120,7 +120,7 @@ N/A
 
 Since 2016
 
-Provide end-to-end statistical consulting and expert human-in-the-loop oversight across the research lifecycle (pre-submission review, analysis and code audits, addressing reviewer comments), contributing to over 40 published papers.
+Provide end-to-end statistical consulting and expert human-in-the-loop oversight across the research lifecycle (pre-submission review, analysis and code audits, addressing reviewer comments).
 
 *For more info and client testimonials, see [my home page](https://home.msbstats.info/consultation).*
 
