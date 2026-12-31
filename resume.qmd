@@ -22,37 +22,9 @@ execute:
 #| label: setup
 #| include: false
 
-# https://dktanwar.github.io/CV/ds.html
-# https://fontawesome.com/v4.7.0/icons/
-# https://github.com/jienagu/Jiena_McLellan_CV
-
-count_students <- readxl::read_xlsx("count_students.xlsx") |>
-  tidyr::drop_na(מספר)
-
-n_students <- count_students |>
-  dplyr::summarise(
-    n = sum(מספר),
-    .by = תואר
-  ) |>
-  dplyr::pull(n, name = תואר)
-
-
-n_courses <- count_students |>
-  # dplyr::group_by(מוסד) |>
-  dplyr::distinct(קורס) |>
-  dplyr::count() |>
-  dplyr::pull() |>
-  sum()
-
-dozen_courses <- floor(n_courses / 12)
-dozen_courses_txt <- ifelse(
-  dozen_courses == 1,
-  "a",
-  insight::format_number(dozen_courses)
-)
-
-years_teaching <- difftime(Sys.Date(), as.Date("2015-09-30")) /
-  lubridate::dyears()
+source("_functions.R")
+source("data/count_students.R")
+source("data/consultations_pubs.R")
 ```
 
 Aside
@@ -104,7 +76,7 @@ Main
 Mattan S. Ben-Shachar, PhD {#title}
 --------------------------------------------------------------------------------
 
-As a freelance [research analyst and statistical consultant](https://mattansb.github.io/CV/#stats-analyst) specializing in the social, psychological, and cognitive sciences, I provide rigorous, reproducible methodological guidance across the entire research lifecycle—from study design and grant preparation to data analysis and peer review. Holding a [PhD in neurocognitive psychology](https://mattansb.github.io/CV/#education) from Ben-Gurion University, I combine deep statistical grounding with practical academic insight.
+As a freelance [research analyst and statistical consultant](https://mattansb.github.io/CV/#stats-analyst) specializing in the social, psychological, and cognitive sciences, I provide rigorous, reproducible methodological guidance across the entire research lifecycle—from study design and grant preparation to data analysis and peer review. Holding a [PhD in neurocognitive psychology](https://mattansb.github.io/CV/#education) from Ben-Gurion University and having consulted on over `r floor_and_comma(dois_counts_summ$n, 10)` published papers, I combine deep statistical grounding with practical academic insight.
 
 Concurrently, I am [lecturer](https://mattansb.github.io/CV/#teaching) of statistics, research methods, and `R` programming at both Ben-Gurion University and Tel-Aviv University<!-- , teaching under-graduate and graduate courses ranging from introductory statistics to applied machine learning and Bayesian modeling -->. I also advance accessible, open-source statistical practice as a core developer of the award-winning [`easystats`](https://mattansb.github.io/CV/#R-dev) R ecosystem.
 
@@ -120,7 +92,7 @@ N/A
 
 Since 2016
 
-Provide end-to-end statistical consulting and expert human-in-the-loop oversight across the research lifecycle (pre-submission review, analysis and code audits, addressing reviewer comments).
+Provide end-to-end statistical consulting and expert human-in-the-loop oversight across the research lifecycle (pre-submission review, analysis and code audits, addressing reviewer comments), contributing to over `r floor_and_comma(dois_counts_summ$n, 10)` published papers (total citations > `r floor_and_comma(dois_counts_summ$total, 100)`).
 
 *For more info and client testimonials, see [my home page](https://home.msbstats.info/consultation).*
 
@@ -132,7 +104,7 @@ N/A
 
 Since 2015
 
-My teaching and instructing are focused on under-graduate- and graduate-level statistics, research methods, and R programming. Taught over `r scales::comma(sum(n_students), 10)` students across over `r dozen_courses_txt` dozen different courses.
+My teaching and instructing are focused on under-graduate- and graduate-level statistics, research methods, and R programming. Taught over `r floor_and_comma(sum(n_students), 10)` students across over `r dozen_courses_txt` dozen different courses.
 
 *See full list of [courses](https://mattansb.github.io/CV/#teaching).*
 
