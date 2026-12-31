@@ -1,5 +1,11 @@
 needs_run <- TRUE
 
+h_index <- function(citations) {
+  citations <- na.omit(citations)
+  citations <- sort(citations, decreasing = TRUE)
+  sum(citations >= seq_along(citations))
+}
+
 while (needs_run) {
   if (file.exists("data/consultations_pubs.json")) {
     dois_counts_summ <- jsonlite::read_json(
@@ -13,32 +19,31 @@ while (needs_run) {
     }
   }
 
-  # Data and setup ----------------------
-  h_index <- function(citations) {
-    citations <- na.omit(citations)
-    citations <- sort(citations, decreasing = TRUE)
-    sum(citations >= seq_along(citations))
-  }
-
-  dois <- readxl::read_excel("data/consultations_pubs.xlsx")
+  # Data ----------------------
+  dois <- readxl::read_excel("data/consultations_pubs.xlsx", sheet = 1) |>
+    dplyr::filter(Reviewed %in% c("Consulted on", "Maybe consulted on")) |>
+    dplyr::distinct(DOI, .keep_all = TRUE)
 
   dois_counts <- dois |>
     dplyr::mutate(
-      rcrossref::cr_citation_count(doi),
+      rcrossref::cr_citation_count(DOI),
       count = as.integer(count)
     )
 
   dois_counts_summ <- dois_counts |>
-    # dplyr::filter_out(un) |>
+    tidyr::drop_na(count) |>
     dplyr::summarise(
       n = dplyr::n(),
       total = sum(count, na.rm = TRUE),
-      avg = total / n,
       i10 = sum(count >= 10, na.rm = TRUE),
       h = h_index(count),
       last_updated = Sys.Date()
     )
 
-  jsonlite::write_json(dois_counts_summ, "data/consultations_pubs.json")
+  jsonlite::write_json(
+    dois_counts_summ,
+    "data/consultations_pubs.json",
+    pretty = TRUE
+  )
   needs_run <- FALSE
 }
