@@ -32,11 +32,14 @@ while (needs_run) {
 
   dois_counts_summ <- dois_counts |>
     tidyr::drop_na(count) |>
+    dplyr::mutate(
+      w = ifelse(Reviewed == "Maybe consulted on", 0.5, 1)
+    ) |>
     dplyr::summarise(
-      n = dplyr::n(),
-      total = sum(count, na.rm = TRUE),
-      i10 = sum(count >= 10, na.rm = TRUE),
-      h = h_index(count),
+      n = sum(w, na.rm = TRUE),
+      total = sum(count * w, na.rm = TRUE),
+      i10 = sum((count * w) >= 10, na.rm = TRUE),
+      h = h_index(count * w),
       last_updated = Sys.Date()
     )
 
